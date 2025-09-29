@@ -1,0 +1,1460 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Mansión Maldita de la Administración</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&family=Roboto:wght@400;500;700&family=Merriweather:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(180deg, #0a0a0a 0%, #1a0a0f 50%, #0f0a1a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Roboto', sans-serif;
+            position: relative;
+            color: #e8e8e8;
+        }
+
+        .spiderweb {
+            position: fixed;
+            width: 200px;
+            height: 200px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 5;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+        }
+
+        .spiderweb-1 {
+            top: 0;
+            left: 0;
+        }
+
+        .spiderweb-2 {
+            top: 0;
+            right: 0;
+            transform: scaleX(-1);
+        }
+
+        .spiderweb-3 {
+            bottom: 20%;
+            left: 10%;
+        }
+
+        .bat {
+            position: fixed;
+            font-size: 2em;
+            z-index: 4;
+            animation: flyBat 15s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes flyBat {
+            0% {
+                left: -100px;
+                top: 20%;
+                transform: scaleX(1);
+            }
+
+            25% {
+                top: 40%;
+            }
+
+            50% {
+                left: 50%;
+                top: 30%;
+                transform: scaleX(-1);
+            }
+
+            75% {
+                top: 50%;
+            }
+
+            100% {
+                left: 110%;
+                top: 25%;
+                transform: scaleX(1);
+            }
+        }
+
+        .candle-light {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle, #ff6600, transparent);
+            border-radius: 50%;
+            animation: flickerLight 2s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @keyframes flickerLight {
+            0%, 100% {
+                opacity: 0.8;
+                box-shadow: 0 0 20px #ff6600;
+            }
+
+            25% {
+                opacity: 0.4;
+                box-shadow: 0 0 10px #ff6600;
+            }
+
+            50% {
+                opacity: 0.9;
+                box-shadow: 0 0 25px #ff6600;
+            }
+
+            75% {
+                opacity: 0.5;
+                box-shadow: 0 0 15px #ff6600;
+            }
+        }
+
+        .candle-light-1 {
+            top: 10%;
+            left: 5%;
+        }
+
+        .candle-light-2 {
+            top: 15%;
+            right: 8%;
+            animation-delay: 0.5s;
+        }
+
+        .candle-light-3 {
+            top: 60%;
+            left: 3%;
+            animation-delay: 1s;
+        }
+
+        .candle-light-4 {
+            top: 70%;
+            right: 5%;
+            animation-delay: 1.5s;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(139, 0, 0, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(75, 0, 130, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .fog {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(to top, rgba(100, 100, 120, 0.3), transparent);
+            pointer-events: none;
+            animation: fogMove 20s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        @keyframes fogMove {
+            0%, 100% {
+                opacity: 0.3;
+                transform: translateX(0);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: translateX(50px);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 3;
+            padding: 20px;
+        }
+
+        .title {
+            font-family: 'Nosifer', cursive;
+            font-size: 4em;
+            text-align: center;
+            color: #8B0000;
+            text-shadow: 0 0 5px rgba(255, 0, 0, 0.5), 0 5px 10px rgba(0,0,0,0.8);
+            margin: 40px 0 20px;
+            animation: flicker 3s infinite, drip 4s ease-in-out infinite;
+            letter-spacing: 5px;
+            position: relative;
+        }
+
+            .title::before {
+                content: '🕷️';
+                position: absolute;
+                left: -80px;
+                animation: swing 3s ease-in-out infinite;
+            }
+
+            .title::after {
+                content: '🕷️';
+                position: absolute;
+                right: -80px;
+                animation: swing 3s ease-in-out infinite;
+                animation-delay: 1.5s;
+            }
+
+        @keyframes swing {
+            0%, 100% {
+                transform: rotate(-10deg);
+            }
+
+            50% {
+                transform: rotate(10deg);
+            }
+        }
+
+        @keyframes flicker {
+            0%, 100% {
+                opacity: 1;
+            }
+
+            41% {
+                opacity: 0.8;
+            }
+
+            42% {
+                opacity: 1;
+            }
+
+            43% {
+                opacity: 0.9;
+            }
+
+            45% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes drip {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(5px);
+            }
+        }
+
+        .subtitle {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6em;
+            text-align: center;
+            color: #d4a574;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+            margin-bottom: 20px;
+            font-style: italic;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .intro-text {
+            font-family: 'Roboto', sans-serif;
+            font-size: 1.15em;
+            text-align: center;
+            color: #d4a574;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.9;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            border: 2px solid rgba(139, 0, 0, 0.3);
+        }
+
+        .mansion-center {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 60px;
+            position: relative;
+            background: linear-gradient(135deg, #1a0a0f 0%, #2a1a2f 100%);
+            border: 5px solid #8B0000;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(139, 0, 0, 0.6), inset 0 0 30px rgba(0, 0, 0, 0.8), 0 10px 50px rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 3s infinite;
+        }
+
+            .mansion-center::before {
+                content: '☠️';
+                position: absolute;
+                top: -40px;
+                font-size: 3em;
+                animation: float 2s ease-in-out infinite;
+            }
+
+            .mansion-center::after {
+                content: '';
+                position: absolute;
+                bottom: -30px;
+                width: 80%;
+                height: 10px;
+                background: radial-gradient(ellipse, rgba(139, 0, 0, 0.6), transparent);
+                filter: blur(10px);
+            }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(139, 0, 0, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 35px rgba(139, 0, 0, 0.6);
+            }
+        }
+
+        .mansion-center .icon {
+            font-size: 6em;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .mansion-center:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 60px rgba(139, 0, 0, 0.9), inset 0 0 50px rgba(255, 0, 0, 0.3);
+        }
+
+        .chapter-divider {
+            text-align: center;
+            margin: 60px 0 40px;
+            position: relative;
+        }
+
+            .chapter-divider h2 {
+                font-family: 'Creepster', cursive;
+                font-size: 2.5em;
+                color: #cc3333;
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+                display: inline-block;
+                padding: 0 30px;
+                background: linear-gradient(180deg, #0a0a0a 0%, #1a0a0f 100%);
+                position: relative;
+                z-index: 2;
+            }
+
+            .chapter-divider::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 0;
+                right: 0;
+                height: 2px;
+                background: linear-gradient(90deg, transparent, #8B0000, transparent);
+                z-index: 1;
+            }
+
+        .acts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .act-card {
+            background: linear-gradient(145deg, #1a0f1f 0%, #0f0a1a 100%);
+            border: 3px solid #4B0082;
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), inset 0 2px 0 rgba(139, 0, 0, 0.1);
+        }
+
+            .act-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(139, 0, 0, 0.3), transparent);
+                transition: left 0.5s;
+            }
+
+            .act-card::after {
+                content: '💀';
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                font-size: 1.5em;
+                opacity: 0.1;
+                transition: all 0.3s;
+            }
+
+            .act-card:hover::before {
+                left: 100%;
+            }
+
+            .act-card:hover::after {
+                opacity: 0.4;
+                transform: rotate(15deg) scale(1.2);
+            }
+
+            .act-card:hover {
+                transform: translateY(-10px) scale(1.02);
+                border-color: #8B0000;
+                box-shadow: 0 15px 35px rgba(139, 0, 0, 0.3), inset 0 0 10px rgba(139, 0, 0, 0.1), 0 0 15px rgba(139, 0, 0, 0.15);
+            }
+
+            .act-card.expanded {
+                background: linear-gradient(145deg, #2a1a2f 0%, #1a0f2a 100%);
+                border-color: #8B0000;
+            }
+
+        .act-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .act-icon {
+            font-size: 3em;
+            filter: drop-shadow(0 0 10px currentColor);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 10px currentColor);
+            }
+
+            50% {
+                filter: drop-shadow(0 0 20px currentColor);
+            }
+        }
+
+        .act-title {
+            font-family: 'Creepster', cursive;
+            font-size: 1.8em;
+            color: #cc3333;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+            flex: 1;
+            letter-spacing: 1px;
+        }
+
+        .act-subtitle {
+            font-family: 'Merriweather', serif;
+            font-size: 1.15em;
+            color: #d4a574;
+            margin-bottom: 15px;
+            font-style: italic;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .act-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            color: #e8e8e8;
+            line-height: 2;
+            font-size: 1.05em;
+            font-weight: 400;
+            font-family: 'Roboto', sans-serif;
+        }
+
+            .act-content.show {
+                max-height: 3000px;
+            }
+
+            .act-content p {
+                margin-bottom: 15px;
+                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+            }
+
+            .act-content strong {
+                color: #ff8888;
+                font-weight: 700;
+                text-shadow: none;
+            }
+
+            .act-content ul {
+                list-style: none;
+                padding-left: 0;
+            }
+
+            .act-content li {
+                padding: 12px;
+                margin: 10px 0;
+                background: rgba(0, 0, 0, 0.5);
+                border-left: 4px solid #8B0000;
+                border-radius: 5px;
+                transition: all 0.3s;
+                font-size: 1.05em;
+            }
+
+                .act-content li:hover {
+                    background: rgba(139, 0, 0, 0.3);
+                    transform: translateX(10px);
+                    border-left-color: #ff0000;
+                    box-shadow: 0 0 5px rgba(139, 0, 0, 0.2);
+                }
+
+        .formula {
+            background: linear-gradient(135deg, #1a0a0f 0%, #0f0a1a 100%);
+            border: 3px solid #8B0000;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2em;
+            color: #ff6666;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+            box-shadow: inset 0 0 15px rgba(139, 0, 0, 0.15), 0 5px 10px rgba(0, 0, 0, 0.5);
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s;
+            color: #8B0000;
+        }
+
+            .toggle-icon.rotated {
+                transform: rotate(180deg);
+            }
+
+        .blood-drip {
+            position: absolute;
+            width: 2px;
+            height: 20px;
+            background: linear-gradient(to bottom, #8B0000, transparent);
+            animation: dripping 3s ease-in infinite;
+        }
+
+        @keyframes dripping {
+            0% {
+                top: -20px;
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+
+        .section-number {
+            display: inline-block;
+            background: #8B0000;
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-bottom: 10px;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2em;
+            }
+
+                .title::before, .title::after {
+                    display: none;
+                }
+
+            .subtitle {
+                font-size: 1.2em;
+            }
+
+            .intro-text {
+                font-size: 1em;
+            }
+
+            .acts-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .mansion-center {
+                width: 200px;
+                height: 200px;
+            }
+        }
+
+        .screamer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            font-size: 4em;
+            color: #8B0000;
+            text-shadow: 0 0 30px #ff0000;
+            animation: shake 0.1s infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+
+            25% {
+                transform: translate(-5px, 5px);
+            }
+
+            75% {
+                transform: translate(5px, -5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fog"></div>
+    <div class="screamer" id="screamer">💀 ¡BIENVENIDO A LA MALDICIÓN! 💀</div>
+
+    <div class="spiderweb spiderweb-1">🕸️</div>
+    <div class="spiderweb spiderweb-2">🕸️</div>
+    <div class="spiderweb spiderweb-3">🕸️</div>
+
+    <div class="bat" style="animation-delay: 0s;">🦇</div>
+    <div class="bat" style="animation-delay: 5s;">🦇</div>
+    <div class="bat" style="animation-delay: 10s;">🦇</div>
+
+    <div class="candle-light candle-light-1"></div>
+    <div class="candle-light candle-light-2"></div>
+    <div class="candle-light candle-light-3"></div>
+    <div class="candle-light candle-light-4"></div>
+
+    <div class="container">
+        <h1 class="title">🏚️ LA MANSIÓN MALDITA 🏚️</h1>
+        <h2 class="subtitle">DE LA ADMINISTRACIÓN</h2>
+
+        <div class="intro-text">
+            En las profundidades de la noche administrativa, se alza una mansión olvidada por el tiempo. Sus pasillos guardan los secretos más oscuros de la gestión empresarial. Solo los valientes que se atrevan a recorrer sus siete actos malditos podrán comprender el arte prohibido de la planeación y organización. Cada sala revela un fragmento de conocimiento, cada sombra esconde una verdad. ¿Te atreves a entrar?
+        </div>
+
+        <div class="mansion-center" onclick="showScreamer()">
+            <div class="icon">🏚️</div>
+        </div>
+
+        <!-- CAPÍTULO I: LOS ORÍGENES MALDITOS -->
+        <div class="chapter-divider">
+            <h2>📜 CAPÍTULO I: LOS ORÍGENES MALDITOS 📜</h2>
+        </div>
+
+        <div class="acts-container">
+            <!-- 1. El Pasillo del Tiempo -->
+            <div class="act-card" onclick="toggleAct(this)">
+                <div class="blood-drip" style="left: 20%;"></div>
+                <div class="blood-drip" style="left: 80%; animation-delay: 1s;"></div>
+                <div class="act-header">
+                    <div class="act-icon">🌑</div>
+                    <div>
+                        <div class="section-number">PRÓLOGO</div>
+                        <div class="act-title">El Pasillo del Tiempo Maldito</div>
+                        <div class="act-subtitle">Evolución del Pensamiento Administrativo</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="act-content">
+                    <p>En el corredor más antiguo de la mansión, las sombras del pasado cobran vida. Cada época dejó su marca sangrienta en las paredes de la administración...</p>
+
+                    <ul>
+                        <li>⚱️ <strong>Edad Antigua (3000 a.C. - 476 d.C.)</strong> → En las tumbas de Egipto y los templos de Mesopotamia, sacerdotes y faraones actuaban como hechiceros que controlaban cosechas, tributos y sacrificios. Las pirámides no se construyeron solas: requirieron planeación, organización de miles de esclavos y control riguroso de recursos. En China, Confucio estableció principios de administración pública basados en la ética y el orden.</li>
+
+                        <li>🏰 <strong>Edad Media (476 - 1453)</strong> → Los monasterios cristianos se convirtieron en castillos encantados donde la administración era un ritual religioso. Los feudos operaban con jerarquías estrictas: señores, vasallos, siervos. La Iglesia Católica desarrolló la estructura organizacional más poderosa de la época, con el Papa como líder supremo y una red de obispos, sacerdotes y monjes perfectamente coordinados.</li>
+
+                        <li>⚙️ <strong>Siglo XVIII (1700-1800)</strong> → La Revolución Industrial abrió portales de humo y acero. Las máquinas rugían como bestias mecánicas en las fábricas. Adam Smith publicó "La Riqueza de las Naciones" (1776), introduciendo el concepto de división del trabajo. Las empresas necesitaban nuevas formas de organizar a cientos de trabajadores en un mismo espacio.</li>
+
+                        <li>🕰️ <strong>Siglo XIX (1800-1900)</strong> → Aparecieron los primeros alquimistas administrativos: <strong>Frederick Taylor</strong> (padre de la administración científica) buscó la "mejor manera" de hacer cada tarea mediante estudios de tiempos y movimientos. <strong>Henri Fayol</strong> en Francia identificó las 5 funciones administrativas: planear, organizar, dirigir, coordinar y controlar. <strong>Max Weber</strong> en Alemania conceptualizó la burocracia como sistema racional.</li>
+
+                        <li>📡 <strong>Siglo XX (1900-2000)</strong> → Surgieron teorías espectrales: la escuela de relaciones humanas (Elton Mayo) descubrió que los trabajadores no son máquinas sino seres con emociones. La teoría de sistemas vio a las organizaciones como organismos vivos. La administración por objetivos (Peter Drucker) y la calidad total (Deming, Juran) transformaron la gestión empresarial.</li>
+
+                        <li>🤖 <strong>Siglo XXI (2000-presente)</strong> → Inteligencia artificial, globalización, trabajo remoto. Las redes digitales atrapan a las organizaciones como telarañas invisibles. La administración ágil, el design thinking y la transformación digital dominan el panorama. Las empresas deben adaptarse o morir en un mundo de cambio constante.</li>
+                    </ul>
+
+                    <div class="formula">
+                        ⏳ La administración evolucionó de rituales sagrados a ciencia precisa ⏳
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. El Ala Nacional -->
+            <div class="act-card" onclick="toggleAct(this)">
+                <div class="blood-drip" style="left: 40%; animation-delay: 0.5s;"></div>
+                <div class="act-header">
+                    <div class="act-icon">💀</div>
+                    <div>
+                        <div class="section-number">PRÓLOGO</div>
+                        <div class="act-title">El Ala Nacional</div>
+                        <div class="act-subtitle">Administración en México</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="act-content">
+                    <p>En esta ala oscura se cuenta la historia particular de México, una nación cuya administración nació entre templos y conquistadores...</p>
+
+                    <ul>
+                        <li>🌽 <strong>Época Prehispánica (antes de 1521)</strong> → Los aztecas, mayas y otras civilizaciones desarrollaron sistemas administrativos sofisticados. Los sacerdotes vigilaban los tributos como guardianes de pirámides. El emperador azteca Moctezuma controlaba un imperio mediante una red de recaudadores de tributos, militares y funcionarios. Los mayas tenían calendarios precisos para agricultura y comercio.</li>
+
+                        <li>👑 <strong>Virreinato (1521-1821)</strong> → Tras la conquista española, la Nueva España se organizó bajo un sistema virreinal. El rey de España y la corona actuaban como vampiros que controlaban desde la península. Se establecieron encomiendas, haciendas y un sistema de castas. La administración era centralizada, burocrática y orientada a extraer riquezas (oro, plata) hacia España.</li>
+
+                        <li>⚖️ <strong>Siglo XIX (1821-1900)</strong> → Independencia, reformas liberales de Benito Juárez, guerras civiles y extranjeras. Una nación como casa embrujada en ruinas. La administración pública era caótica, con cambios constantes de gobierno. Durante el Porfiriato (1876-1911), Porfirio Díaz modernizó infraestructura (ferrocarriles, telégrafos) pero con mano de hierro autoritaria.</li>
+
+                        <li>🏭 <strong>Siglo XX (1900-2000)</strong> → La Revolución Mexicana (1910-1920) transformó al país. Se crearon instituciones como la Secretaría de Hacienda, IMSS, PEMEX. La industrialización creó empresas nacionales. La burocracia gubernamental creció como pasillos oscuros llenos de papeles y trámites interminables. Modelos de sustitución de importaciones, nacionalizaciones y privatizaciones marcaron la época.</li>
+
+                        <li>💻 <strong>Actualidad (2000-presente)</strong> → México es un castillo moderno donde tecnología y globalización son espectros invisibles que gobiernan. Tratados como el TLCAN (ahora T-MEC) abrieron fronteras. Las empresas mexicanas compiten globalmente. La administración moderna enfrenta retos: corrupción, informalidad, brecha digital, pero también oportunidades en emprendimiento tecnológico y economía digital.</li>
+                    </ul>
+
+                    <div class="formula">
+                        🇲🇽 México: de imperios ancestrales a economía globalizada 🇲🇽
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CAPÍTULO II: LA NATURALEZA DE LAS ORGANIZACIONES -->
+        <div class="chapter-divider">
+            <h2>🏛️ CAPÍTULO II: LA NATURALEZA DE LAS ORGANIZACIONES 🏛️</h2>
+        </div>
+
+        <div class="acts-container">
+            <!-- 3. Fantasmas del Conocimiento -->
+            <div class="act-card" onclick="toggleAct(this)">
+                <div class="blood-drip" style="left: 30%;"></div>
+                <div class="act-header">
+                    <div class="act-icon">🩸</div>
+                    <div>
+                        <div class="section-number">ACTO I</div>
+                        <div class="act-title">Los Fantasmas del Conocimiento</div>
+                        <div class="act-subtitle">¿Qué es una Organización?</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="act-content">
+                    <p>Las organizaciones son criaturas colectivas que habitan la mansión administrativa. Son entidades vivas, complejas y misteriosas...</p>
+
+                    <p><strong>Definición:</strong> Una organización es un sistema social coordinado, compuesto por dos o más personas, que funciona de manera relativamente constante para alcanzar una meta o conjunto de metas comunes.</p>
+
+                    <p><strong>Elementos esenciales de toda organización:</strong></p>
+                    <ul>
+                        <li>⚰️ <strong>Estructura</strong> → Jerarquías como cadenas oxidadas que sostienen el castillo. Define quién reporta a quién, cómo se dividen las tareas, y cómo fluye la comunicación. Sin estructura, reina el caos.</li>
+
+                        <li>🔥 <strong>Recursos</strong> → Fuego, agua, aire y trabajo humano que deben coordinarse. Incluye recursos humanos (personas), materiales (equipos, materias primas), financieros (dinero, capital), tecnológicos (sistemas, software) e información (datos, conocimiento).</li>
+
+                        <li>🎯 <strong>Objetivos Comunes</strong> → Fantasmas que avanzan hacia un mismo portal oscuro. Todas las organizaciones existen para lograr algo: fabricar productos, ofrecer servicios, generar ganancias, servir a la comunidad. Sin objetivos, no hay razón de existir.</li>
+
+                        <li>👥 <strong>Personas</strong> → Las almas que dan vida a la organización. Trabajadores, gerentes, directivos que aportan su esfuerzo, talento y creatividad. Son el corazón palpitante de toda entidad.</li>
+
+                        <li>🔄 <strong>Coordinación</strong> → El hechizo que mantiene unidas todas las partes. Mecanismos para que diferentes departamentos, equipos y personas trabajen sincronizados hacia los mismos fines.</li>
+                    </ul>
+
+                    <div class="formula">
+                        👻 Organización = Estructura + Recursos + Objetivos + Personas + Coordinación 👻
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Cementerio Empresarial -->
+            <div class="act-card" onclick="toggleAct(this)">
+                <div class="blood-drip" style="left: 60%; animation-delay: 1s;"></div>
+                <div class="act-header">
+                    <div class="act-icon">⚰️</div>
+                    <div>
+                        <div class="section-number">ACTO II</div>
+                        <div class="act-title">El Cementerio Empresarial</div>
+                        <div class="act-subtitle">Clasificación de Organizaciones (INEGI)</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="act-content">
+                    <p>En el camposanto administrativo, las criptas organizacionales se dividen según diferentes criterios. Cada tumba guarda un tipo diferente de entidad...</p>
+
+                    <p><strong>📊 POR ACTIVIDAD ECONÓMICA:</strong></p>
+                    <ul>
+                        <li>🏭 <strong>Industriales (Sector Secundario)</strong> → Criaturas de humo y acero que transforman materias primas en productos terminados. Fabrican automóviles, alimentos procesados, textiles, electrónicos. Ejemplos: Ford, Bimbo, Cemex.</li>
+
+                        <li>🛒 <strong>Comerciales (Sector Terciario)</strong> → Mercaderes espectrales que intercambian bienes sin transformarlos. Compran productos para revenderlos. Incluye mayoristas (venden grandes cantidades a negocios) y minoristas (venden directamente al consumidor). Ejemplos: Walmart, Amazon, tiendas locales.</li>
+
+                        <li>🎭 <strong>Servicios (Sector Terciario)</strong> → Sombras al servicio de otros. No venden productos físicos sino actividades intangibles: educación, salud, transporte, turismo, finanzas, entretenimiento, consultoría. Ejemplos: hospitales, escuelas, bancos, Netflix.</li>
+                    </ul>
+
+                    <p><strong>📏 POR TAMAÑO (según número de empleados):</strong></p>
+                    <ul>
+                        <li>🧚 <strong>Microempresas</strong> → Duendes (1-10 empleados). Pequeños negocios familiares, tienditas, talleres artesanales. Representan el 95% de las empresas en México pero generan solo el 15% del empleo total.</li>
+
+                        <li>👹 <strong>Pequeñas Empresas</strong> → Trasgos (11-50 empleados). Comercios establecidos, restaurantes medianos, despachos profesionales. Mayor capacidad de producción que las micro.</li>
+
+                        <li>👺 <strong>Medianas Empresas</strong> → Ogros (51-250 empleados). Fábricas regionales, cadenas locales, distribuidoras. Tienen departamentos especializados y procesos más formales.</li>
+
+                        <li>🐉 <strong>Grandes Empresas</strong> → Dragones (más de 250 empleados). Corporativos, transnacionales, gigantes industriales. Estructuras complejas, múltiples sucursales, operaciones en varios países. Ejemplos: Coca-Cola, Volkswagen, América Móvil.</li>
+                    </ul>
+
+                    <p><strong>💰 POR ORIGEN DEL CAPITAL:</strong></p>
+                    <ul>
+                        <li>👑 <strong>Públicas</strong> → Gobernadas por el Estado. Capital proveniente del gobierno. Objetivo: servir al interés público, no generar ganancias. Ejemplos: CFE, IMSS, universidades públicas, hospitales del sector salud.</li>
+
+                        <li>🎩 <strong>Privadas</strong> → Dominio de inversionistas particulares. Capital de personas físicas o morales privadas. Objetivo: maximizar ganancias para sus dueños. La mayoría de empresas en México son privadas.</li>
+
+                        <li>🤝 <strong>Mixtas</strong> → Alianzas oscuras entre gobierno y particulares. Capital compartido entre sector público y privado. Ejemplos: algunos bancos, empresas de infraestructura con concesiones gubernamentales.</li>
+                    </ul>
+
+                    <p><strong>🌍 POR ÁMBITO GEOGRÁFICO:</strong></p>
+                    <ul>
+                        <li>🏘️ <strong>Locales</strong> → Espíritus de aldea. Operan en una sola ciudad o región. La panadería del barrio, el taller mecánico local.</li>
+
+                        <li>🏛️ <strong>Nacionales</strong> → Entidades que recorren todo el reino. Operan en varios estados del país. Ejemplos: Grupo Bimbo, Liverpool, Soriana.</li>
+
+                        <li>🌐 <strong>Multinacionales/Transnacionales</strong> → Criaturas que acechan en varios continentes. Operan en múltiples países. Matriz en un país, subsidiarias en otros. Ejemplos: Coca-Cola, McDonald's, Toyota, Google.</li>
+                    </ul>
+
+                    <div class="formula">
+                        ⚰️ Cada organización tiene su propia identidad en el cementerio empresarial ⚰️
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Alas de la Mansión -->
+            <div class="act-card" onclick="toggleAct(this)">
+                <div class="blood-drip" style="left: 50%; animation-delay: 0.7s;"></div>
+                <div class="act-header">
+                    <div class="act-icon">🕸️</div>
+                    <div>
+                        <div class="section-number">ACTO III</div>
+                        <div class="act-title">Las Alas de la Mansión</div>
+                        <div class="act-subtitle">Tipos de Estructuras Organizacionales</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="act-content">
+                    <p>La mansión tiene diferentes alas, cada una con su propia arquitectura maldita. La estructura define cómo se organizan las personas y cómo fluye el poder...</p>
+
+                    <ul>
+                        <li>➡️ <strong>Estructura Lineal (o Militar)</strong> → Un pasillo recto con un único guardián que da órdenes. Autoridad única, cadena de mando clara y directa. Cada subordinado tiene UN SOLO jefe. Simple pero rígida. Usada en empresas pequeñas o militares. <em>Ventajas:</em> clara autoridad, rápida toma de decisiones. <em>Desventajas:</em> sobrecarga del jefe, falta de especialización.</li>
+
+                        <li>🪞 <strong>Estructura Funcional</strong> → Habitaciones embrujadas, cada una con un espectro especializado. La organización se divide por funciones: producción, ventas, finanzas, recursos humanos. Cada departamento tiene un especialista al mando. <em>Ventajas:</em> alta especialización, eficiencia en cada área. <em>Desventajas:</em> puede haber conflictos entre departamentos, visión fragmentada.</li>
+
+                        <li>⚔️ <strong>Estructura Lineo-Funcional (o Staff)</strong> → Dos fuerzas fantasmales chocando: jerarquía vs especialización. Combina autoridad lineal con asesoría especializada. Los gerentes de línea toman decisiones, pero cuentan con expertos (staff) que los asesoran. La más común en empresas medianas y grandes. <em>Ejemplo:</em> un gerente de producción (línea) asesorado por un departamento de calidad (staff).</li>
+
+                        <li>👥 <strong>Estructura de Comités</strong> → Reuniones de espectros que discuten sin descanso. Grupos de personas que toman decisiones colectivas. Puede ser temporal (comité de proyecto) o permanente (consejo de administración). <em>Ventajas:</em> decisiones más consensuadas, múltiples perspectivas. <em>Desventajas:</em> lento, diluye responsabilidades.</li>
+
+                        <li>🔗 <strong>Estructura Matricial</strong> → Telaraña sin fin donde los empleados quedan atrapados en varios proyectos a la vez. Combina estructura funcional con estructura por proyectos. Un empleado puede reportar a DOS jefes: su jefe funcional Y su jefe de proyecto. Común en empresas de consultoría, tecnología, construcción. <em>Ventajas:</em> flexibilidad, mejor uso de recursos. <em>Desventajas:</em> confusión de autoridad, conflictos entre jefes.</li>
+
+                        <li>🌐 <strong>Estructura por Proyectos</strong> → Equipos temporales que se forman para completar una misión específica y luego se disuelven. Común en industrias como construcción, cine, consultoría.</li>
+
+                        <li>🏛️ <strong>Estructura Divisional</strong> → La mansión se divide en alas independientes. Cada división es casi autónoma: tiene su propia producción, ventas, finanzas. Se organiza por productos, geografía o clientes. <em>Ejemplo:</em> General Motors tiene divisiones Chevrolet, Cadillac, GMC.</li>
+                    </ul>
+
+                    <div class="formula">
+                        🕸️ La estructura correcta depende del tamaño, giro y estrategia de la organización 🕸️
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CAPÍTULO III: EL ARTE OSCURO DE LA PLANEACIÓN -->
+        <div class="chapter-divider">
+            <h2>🔮 CAPÍTULO III: EL ARTE OSCURO DE LA PLANEACIÓN 🔮</h2>
+        </div>
+
+        <div class="acts-container">
+            <!-- 6. El Ritual Prohibido -->
+            <div class="act-card" onclick="toggleAct(this)">
+                <div class="blood-drip" style="left: 20%;"></div>
+                <div class="blood-drip" style="left: 80%; animation-delay: 1s;"></div>
+                <div class="act-header">
+                    <div class="act-icon">🩸</div>
+                    <div>
+                        <div class="section-number">ACTO IV</div>
+                        <div class="act-title">El Ritual Prohibido</div>
+                        <div class="act-subtitle">Definición y Naturaleza de la Planeación</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="act-content">
+                    <p>En la entrada de la sala principal, un <strong>libro de conjuros sangriento</strong> revela el primer secreto de la administración...</p>
+
+                    <p><strong>¿Qué es Planeación?</strong></p>
+                    <p>Es la función administrativa que determina por anticipado <strong>QUÉ</strong> se quiere lograr, <strong>CÓMO</strong> se va a lograr, <strong>CUÁNDO</strong> se realizará, <strong>QUIÉN</strong> lo hará y <strong>CON QUÉ RECURSOS</strong>. Es decidir hoy lo que haremos mañana.</p>
+
+                    <div class="formula">
+                        📜 PLANEACIÓN = Decidir por anticipado:<br>
+                        (Qué + Cómo + Cuándo + Quién + Con qué)
+                    </div>
+
+                    <p><strong>Importancia de la Planeación:</strong></p>
+                    <ul>
+                        <li>🎯 <strong>Reduce la incertidumbre</strong> → Anticipa escenarios futuros y prepara respuestas.</li>
+                        <li>🛡️ <strong>Minimiza riesgos</strong> → Identifica amenazas y oportunidades antes de que sea tarde.</li>
+                        <li>⚙️ <strong>Optimiza recursos</strong> → Usa eficientemente tiempo, dinero, personas y materiales.</li>
+                        <li>🧭 <strong>Da dirección</strong> → Todos saben hacia dónde va la organización.</li>
+                        <li>🔗 <strong>Facilita coordinación</strong> → Diferentes áreas trabajan sincronizadas.</li>
+                        <li>📊 <strong>Facilita control</strong> → Permite comparar lo planeado vs lo real.</li>
+                        <li>💪 <strong>Genera ventaja competitiva</strong> → Organizaciones que planean superan a las que improvisan.</li>
+                    </ul>
+
+                    <p><strong>Características de una buena planeación:</strong></p>
+                    <ul>
+                        <li>✅ Debe estar basada en hechos, no en deseos</li>
+                        <li>✅ Debe ser flexible para adaptarse a cambios</li>
+                        <li>✅ Debe involucrar a quienes la ejecutarán</li>
+                        <li>✅ Debe ser comprensible para todos</li>
+                        <li>✅ Debe tener objetivos medibles y alcanzables</li>
+                    </ul>
+
+                    <p>Sin este ritual, ninguna organización puede sobrevivir a la noche. La planeación es el primer conjuro que abre las puertas al éxito administrativo.</p>
+                </div>
+            </div>
+
+            <!-- 7. Los Espíritus -->
+            <div class="act-card" onclick="toggleAct(this)">
+                <div class="blood-drip" style="left: 40%;"></div>
+                <div class="act-header">
+                    <div class="act-icon">👻</div>
+                    <div>
+                        <div class="section-number">ACTO V</div>
+                        <div class="act-title">Los Espíritus que Habitan</div>
+                        <div class="act-subtitle">Componentes Esenciales de la Planeación</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="act-content">
+                    <p>Cada espíritu representa un componente vital que da vida al plan. Juntos forman el alma de la organización...</p>
+
+                    <ul>
+                        <li>
+                            👻 <strong>MISIÓN</strong> → El fantasma del pasado que recuerda quiénes somos y qué hacemos. Es la razón de ser de la organización, su propósito fundamental. Responde: ¿Para qué existimos? ¿Qué hacemos? ¿Para quién lo hacemos?
+                            <br><em>Ejemplo: "Fabricar automóviles de calidad que mejoren la vida de las personas"</em>
+                        </li>
+
+                        <li>
+                            🔮 <strong>VISIÓN</strong> → La bruja con la bola de cristal que muestra el destino. Es la imagen del futuro deseado, el sueño a largo plazo (3-5 años o más). Responde: ¿Qué queremos llegar a ser? ¿Dónde nos vemos en el futuro?
+                            <br><em>Ejemplo: "Ser la empresa automotriz líder en Latinoamérica para 2030"</em>
+                        </li>
+
+                        <li>
+                            😇 <strong>VALORES</strong> → Ángeles caídos que vigilan el comportamiento. Son los principios éticos y morales que guían las decisiones y acciones. Responden: ¿Cómo nos comportamos? ¿Qué es importante para nosotros?
+                            <br><em>Ejemplos: honestidad, respeto, innovación, trabajo en equipo, responsabilidad social</em>
+                        </li>
+
+                        <li>
+                            ⛓️ <strong>OBJETIVOS</strong> → Espíritus encadenados que solo descansan al cumplir metas. Son resultados específicos que se desean alcanzar en un tiempo determinado. Deben ser SMART:
+                            <br>• <strong>S</strong>pecific (Específicos)
+                            <br>• <strong>M</strong>easurable (Medibles)
+                            <br>• <strong>A</strong>chievable (Alcanzables)
+                            <br>• <strong>R</strong>elevant (Relevantes)
+                            <br>• <strong>T</strong>ime-bound (Con tiempo definido)
+                            <br><em>Ejemplo: "Incrementar ventas en 15% durante el próximo año fiscal"</em>
+                        </li>
+
+                        <li>
+                            🗺️ <strong>ESTRATEGIAS</strong> → El guardián del laberinto que revela el camino. Son los planes de acción generales para alcanzar los objetivos. El "cómo" lograremos las metas. Definen el rumbo general.
+                            <br><em>Ejemplo: "Expandirnos a nuevos mercados geográficos"</em>
+                        </li>
+
+                        <li>⚙️ <strong>POLÍTICAS</strong> → Guías generales para tomar decisiones. Orientan el comportamiento sin ser rígidas. <em>Ejemplo: "Dar prioridad a la contratación de talento local"</em></li>
+
+                        <li>📋 <strong>PROCEDIMIENTOS</strong> → Secuencias detalladas de pasos para realizar actividades. <em>Ejemplo: procedimiento para atender quejas de clientes.</em></li>
+
+                        <li>⚖️ <strong>REGLAS</strong> → Mandatos estrictos, sin margen de interpretación. <em>Ejemplo: "Prohibido fumar en instalaciones"</em></li>
+                    </ul>
+
+                    <div class="formula">
+                        👻 PLANEACIÓN = (Misión + Visión + Valores) + Objetivos + Estrategias + Políticas + Procedimientos + Reglas 👻
+                    </div>
+
+                    <p>Estos espíritus deben estar alineados. Si la misión dice una cosa pero los objetivos van en otra dirección, el plan está maldito desde el inicio.</p>
+                </div>
+            </div>
+
+            <!-- 8. Los Pasillos Infinitos -->
+            <div class="act-card" onclick="toggleAct(this)">
+                <div class="blood-drip" style="left: 60%; animation-delay: 0.5s;"></div>
+                <div class="act-header">
+                    <div class="act-icon">🕸️</div>
+                    <div>
+                        <div class="section-number">ACTO VI</div>
+                        <div class="act-title">Los Pasillos Infinitos</div>
+                        <div class="act-subtitle">Niveles de Planeación</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="act-content">
+                    <p>La mansión tiene <strong>3 pisos embrujados</strong>, cada uno con su propio tipo de planeación. Juntos forman una jerarquía maldita...</p>
+
+                    <ul>
+                        <li>
+                            🕷️ <strong>NIVEL ESTRATÉGICO (Sótano Oscuro)</strong> → Planes globales a largo plazo (3-5 años o más), donde todo comienza. Aquí habitan los demonios antiguos: directores generales, consejo de administración, alta dirección. Deciden el destino de TODA la mansión.
+                            <br><strong>Preguntas clave:</strong> ¿En qué negocio estamos? ¿Hacia dónde vamos? ¿Cómo competiremos?
+                            <br><strong>Elementos:</strong> Misión, visión, objetivos corporativos, estrategias generales.
+                            <br><em>Ejemplo: "Diversificar hacia energías renovables en los próximos 5 años"</em>
+                        </li>
+
+                        <li>
+                            🕯️ <strong>NIVEL TÁCTICO (Salón Intermedio)</strong> → Planes departamentales a mediano plazo (1-3 años), pactos entre fantasmas. Cada sala (departamento) tiene sus propios rituales. Aquí operan gerentes de área: marketing, producción, finanzas, recursos humanos.
+                            <br><strong>Función:</strong> Traducir los planes estratégicos en acciones concretas para cada área.
+                            <br><strong>Elementos:</strong> Objetivos departamentales, estrategias funcionales, presupuestos por área.
+                            <br><em>Ejemplo: "El área de marketing lanzará 3 campañas digitales este año para apoyar la expansión"</em>
+                        </li>
+
+                        <li>
+                            🐀 <strong>NIVEL OPERACIONAL (Ático de las Tareas)</strong> → Planes a corto plazo (días, semanas, meses) donde los sirvientes cumplen las tareas diarias. Aquí el tiempo corre como arena maldita. Supervisores, jefes de equipo, empleados de primera línea.
+                            <br><strong>Función:</strong> Ejecutar las tareas específicas del día a día.
+                            <br><strong>Elementos:</strong> Programas de trabajo, procedimientos, cronogramas, asignación de tareas.
+                            <br><em>Ejemplo: "Esta semana produciremos 500 unidades del modelo X"</em>
+                        </li>
+                    </ul>
+
+                    <div class="formula">
+                        ⬇️ ESTRATÉGICO → TÁCTICO → OPERACIONAL ⬇️<br>
+                        (De lo general a lo específico, como un embudo goteando sangre)
+                    </div>
+
+                    <p><strong>Interrelación entre niveles:</strong></p>
+                    <p>Los tres niveles deben estar perfectamente alineados. El nivel estratégico marca el rumbo, el táctico define cómo cada área contribuirá, y el operacional ejecuta las acciones concretas. Si hay desconexión entre niveles, el plan fracasa.</p>
+                </div>
+            </div>
+
+            <!-- 9. Los Espejos Malditos -->
+            <div class="act-card" onclick="toggleAct(this)">
+                <div class="blood-drip" style="left: 30%; animation-delay: 1.5s;"></div>
+                <div class="act-header">
+                    <div class="act-icon">🪞</div>
+                    <div>
+                        <div class="section-number">ACTO VII</div>
+                        <div class="act-title">Los Espejos Malditos</div>
+                        <div class="act-subtitle">Eficiencia y Eficacia</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="act-content">
+                    <p>Dentro del salón principal hay <strong>dos espejos antiguos</strong> que evalúan cada plan. Ambos deben brillar para que el ritual sea exitoso...</p>
+
+                    <ul>
+                        <li>
+                            🪞 <strong>EFICACIA</strong> → Muestra si lograste cumplir el ritual. Es hacer LO CORRECTO, alcanzar los objetivos establecidos. Se enfoca en RESULTADOS.
+                            <br><strong>Pregunta:</strong> ¿Logramos lo que queríamos?
+                            <br><em>Ejemplo: Si el objetivo era vender 100 unidades y vendimos 100 o más, fuimos eficaces.</em>
+                            <br>💀 Una organización puede ser eficaz pero derrochar recursos en el proceso.
+                        </li>
+
+                        <li>
+                            🪞 <strong>EFICIENCIA</strong> → Refleja cuántos recursos entregaste a los demonios. Es hacer las cosas BIEN, con el mínimo de recursos (tiempo, dinero, esfuerzo). Se enfoca en PROCESOS.
+                            <br><strong>Pregunta:</strong> ¿Cuánto nos costó lograrlo?
+                            <br><em>Ejemplo: Producir las 100 unidades en 50 horas vs producirlas en 100 horas. La primera opción es más eficiente.</em>
+                            <br>💀 Una organización puede ser eficiente pero trabajar en objetivos equivocados.
+                        </li>
+                    </ul>
+
+                    <div class="formula">
+                        💀 EXCELENCIA = EFICACIA × EFICIENCIA 💀<br>
+                        ("Hacer lo correcto" × "Hacerlo bien")
+                    </div>
+
+                    <p><strong>Escenarios posibles:</strong></p>
+                    <ul>
+                        <li>✅ <strong>Eficaz + Eficiente</strong> = IDEAL → Logramos objetivos con recursos óptimos</li>
+                        <li>⚠️ <strong>Eficaz + Ineficiente</strong> = Logramos objetivos pero desperdiciando recursos</li>
+                        <li>⚠️ <strong>Ineficaz + Eficiente</strong> = Procesos óptimos pero objetivos equivocados</li>
+                        <li>❌ <strong>Ineficaz + Ineficiente</strong> = DESASTRE → No logramos nada y desperdiciamos todo</li>
+                    </ul>
+
+                    <p>Si los dos espejos brillan al mismo tiempo, el plan está completo y la maldición se rompe. Si solo brilla uno, la organización cojea. Si ninguno brilla, la ruina es inminente.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CAPÍTULO IV: LOS SECRETOS FINALES -->
+        <div class="chapter-divider">
+            <h2>💀 CAPÍTULO IV: LOS SECRETOS FINALES 💀</h2>
+        </div>
+
+        <div class="acts-container">
+            <!-- 10. Grimorios Polvorientos -->
+            <div class="act-card" onclick="toggleAct(this)">
+                <div class="blood-drip" style="left: 70%;"></div>
+                <div class="act-header">
+                    <div class="act-icon">📚</div>
+                    <div>
+                        <div class="section-number">ACTO VIII</div>
+                        <div class="act-title">Los Grimorios Polvorientos</div>
+                        <div class="act-subtitle">Tipos de Planes</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="act-content">
+                    <p>En la biblioteca maldita hay libros encadenados, cada uno contiene un tipo diferente de plan...</p>
+
+                    <ul>
+                        <li>
+                            📖 <strong>PROCEDIMIENTOS</strong> → Manual de rituales paso a paso. Instrucciones detalladas que no deben romperse. Especifican la secuencia cronológica de actividades para realizar un trabajo.
+                            <br><em>Ejemplo: Procedimiento para contratar personal: 1) Publicar vacante, 2) Recibir CVs, 3) Entrevistar candidatos, 4) Aplicar pruebas, 5) Seleccionar, 6) Contratar.</em>
+                            <br>Son más flexibles que las reglas pero más específicos que las políticas.
+                        </li>
+
+                        <li>
+                            💰 <strong>PRESUPUESTOS</strong> → El precio de la sangre. Planes expresados en términos numéricos y monetarios. Cuánto oro y recursos se sacrifican. Proyectan ingresos, gastos, inversiones.
+                            <br><strong>Tipos:</strong> Presupuesto de ventas, de producción, de gastos operativos, de inversión de capital, flujo de efectivo.
+                            <br><em>Ejemplo: "Presupuesto de marketing: $500,000 para el segundo trimestre"</em>
+                            <br>Son herramientas de planeación Y control.
+                        </li>
+
+                        <li>
+                            📅 <strong>PROGRAMAS</strong> → Calendarios de maldiciones. Cronogramas que establecen secuencia de actividades, tiempos y responsables. Cuándo ejecutar cada hechizo.
+                            <br><em>Ejemplo: Programa de lanzamiento de producto: Enero=Diseño, Febrero=Pruebas, Marzo=Producción, Abril=Lanzamiento.</em>
+                            <br>Herramientas comunes: Diagrama de Gantt, PERT, CPM.
+                        </li>
+
+                        <li>
+                            ⚖️ <strong>REGLAS</strong> → Pactos inquebrantables escritos con tinta de tinieblas. Normas absolutas, sin excepciones. Mandatos específicos sobre lo que DEBE o NO DEBE hacerse.
+                            <br><em>Ejemplos: "Prohibido fumar en instalaciones", "Uso obligatorio de equipo de seguridad", "No divulgar información confidencial"</em>
+                            <br>No dejan margen de interpretación.
+                        </li>
+
+                        <li>
+                            🗺️ <strong>POLÍTICAS</strong> → Hechizos que guían sin obligar. Son guías generales para tomar decisiones. Permiten cierto margen de interpretación. Son velas que iluminan pero no obligan.
+                            <br><em>Ejemplos: "Política de puertas abiertas para comunicación", "Preferencia por proveedores locales", "Capacitación continua del personal"</em>
+                            <br>Dan flexibilidad dentro de límites establecidos.
+                        </li>
+                    </ul>
+
+                    <p>Cada grimorio contiene conocimiento prohibido necesario para la supervivencia administrativa. Un plan completo combina varios de estos elementos.</p>
+                </div>
+            </div>
+
+            <!-- 11. Las 7 Maldiciones -->
+            <div class="act-card" onclick="toggleAct(this)">
+                <div class="blood-drip" style="left: 50%; animation-delay: 2s;"></div>
+                <div class="act-header">
+                    <div class="act-icon">🩹</div>
+                    <div>
+                        <div class="section-number">ACTO IX</div>
+                        <div class="act-title">Las 7 Maldiciones Eternas</div>
+                        <div class="act-subtitle">Principios de la Planeación</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="act-content">
+                    <p>Para que un plan sobreviva y prospere, debe cumplir con las <strong>7 maldiciones eternas</strong>. Son principios que garantizan la calidad del plan...</p>
+
+                    <ul>
+                        <li>
+                            🔪 <strong>1. PRECISIÓN</strong> → Cuchillo afilado en los detalles. Cada palabra, número y fecha debe ser exacta. Los planes vagos generan confusión. "Incrementar ventas" NO es preciso. "Incrementar ventas en 15% para diciembre 2025" SÍ lo es.
+                            <br><strong>Lema:</strong> "Lo que no se puede medir, no se puede mejorar."
+                        </li>
+
+                        <li>
+                            🧠 <strong>2. RACIONALIDAD</strong> → Cerebro flotante que piensa con lógica, no con emociones. Los planes deben basarse en hechos, datos, análisis objetivos. No en deseos, intuición o caprichos. Requiere investigación, estudios de mercado, análisis FODA.
+                            <br><strong>Pregunta clave:</strong> ¿Este plan está fundamentado en evidencia real?
+                        </li>
+
+                        <li>
+                            🌀 <strong>3. FLEXIBILIDAD</strong> → Criatura que se deforma para adaptarse a los cambios. El futuro es incierto. Los planes deben tener márgenes de maniobra, planes alternativos (Plan B, Plan C). Rigidez = muerte organizacional.
+                            <br><strong>Herramienta:</strong> Análisis de escenarios (optimista, realista, pesimista).
+                        </li>
+
+                        <li>
+                            🔄 <strong>4. CONTINUIDAD</strong> → Bucle temporal infinito. Un plan nunca es definitivo. Cada plan alimenta al siguiente. La planeación es un proceso permanente, no un evento aislado. Ciclo: Planear → Ejecutar → Evaluar → Ajustar → Replanear.
+                            <br><strong>Visión:</strong> La planeación nunca termina, solo evoluciona.
+                        </li>
+
+                        <li>
+                            🎭 <strong>5. UNIDAD</strong> → Muñecas malditas dentro de una sola caja, todos coordinados. Todos los planes (estratégicos, tácticos, operacionales) deben estar integrados y alineados. Si marketing planea una cosa y producción otra diferente, hay caos.
+                            <br><strong>Metáfora:</strong> Orquesta sinfónica - diferentes instrumentos, una sola melodía.
+                        </li>
+
+                        <li>
+                            🗝️ <strong>6. FACTIBILIDAD</strong> → Tumba que solo se abre si es posible. Realismo oscuro. Los planes deben ser alcanzables con los recursos disponibles (humanos, financieros, tecnológicos, tiempo). Planear conquistar el mundo en 6 meses con 3 empleados NO es factible.
+                            <br><strong>Balance:</strong> Ambicioso pero realista.
+                        </li>
+
+                        <li>
+                            ⚖️ <strong>7. RENTABILIDAD</strong> → Balanza de oro vs. sangre. Los beneficios esperados deben superar los costos de implementación. Todo plan consume recursos. La pregunta es: ¿Vale la pena? Análisis costo-beneficio, retorno de inversión (ROI).
+                            <br><strong>Criterio:</strong> Beneficios > Costos = Plan viable.
+                        </li>
+                    </ul>
+
+                    <div class="formula">
+                        ☠️ PLAN EXITOSO = Precisión + Racionalidad + Flexibilidad + Continuidad + Unidad + Factibilidad + Rentabilidad ☠️
+                    </div>
+
+                    <p>Si falta alguno de estos principios, el plan está maldito desde su origen. Cumplirlos no garantiza el éxito, pero ignorarlos garantiza el fracaso.</p>
+                </div>
+            </div>
+
+            <!-- 12. Las Cadenas del Control -->
+            <div class="act-card" onclick="toggleAct(this)">
+                <div class="blood-drip" style="left: 10%; animation-delay: 0.7s;"></div>
+                <div class="act-header">
+                    <div class="act-icon">⛓️</div>
+                    <div>
+                        <div class="section-number">ACTO X</div>
+                        <div class="act-title">Las Cadenas del Control</div>
+                        <div class="act-subtitle">Políticas vs Reglas</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="act-content">
+                    <p>Dos fuerzas controlan el comportamiento en la mansión. Una susurra sugerencias, la otra grita órdenes...</p>
+
+                    <p><strong>🕯️ POLÍTICAS - Los Hechizos Orientadores:</strong></p>
+                    <ul>
+                        <li><strong>Naturaleza:</strong> Guías generales que orientan la toma de decisiones. Velas que iluminan el camino pero permiten elegir la ruta.</li>
+                        <li><strong>Flexibilidad:</strong> ALTA. Permiten interpretación y adaptación según circunstancias.</li>
+                        <li><strong>Función:</strong> Dar dirección sin amarrar las manos de quien decide.</li>
+                        <li>
+                            <strong>Ejemplos:</strong>
+                            <br>• "Dar preferencia a candidatos con experiencia local"
+                            <br>• "Promover el desarrollo sustentable en todas nuestras operaciones"
+                            <br>• "Mantener comunicación abierta y honesta con stakeholders"
+                            <br>• "Buscar la satisfacción del cliente como prioridad"
+                        </li>
+                        <li><strong>Ventaja:</strong> Permiten adaptarse a situaciones específicas usando criterio profesional.</li>
+                    </ul>
+
+                    <p><strong>⛓️ REGLAS - Las Maldiciones Absolutas:</strong></p>
+                    <ul>
+                        <li><strong>Naturaleza:</strong> Mandatos específicos e inflexibles. Cadenas encantadas grabadas en piedra que nadie puede romper.</li>
+                        <li><strong>Flexibilidad:</strong> NULA. No hay margen de interpretación. Blanco o negro.</li>
+                        <li><strong>Función:</strong> Controlar comportamientos específicos. Sustituir el juicio individual por órdenes predefinidas.</li>
+                        <li>
+                            <strong>Ejemplos:</strong>
+                            <br>• "PROHIBIDO fumar dentro de las instalaciones"
+                            <br>• "USO OBLIGATORIO de casco y lentes de seguridad en planta"
+                            <br>• "NO revelar información confidencial a terceros"
+                            <br>• "Horario de entrada: 8:00 AM en punto, NO antes ni después"
+                            <br>• "Cero tolerancia al acoso laboral"
+                        </li>
+                        <li><strong>Ventaja:</strong> Claridad absoluta. No hay confusión sobre qué hacer o no hacer.</li>
+                    </ul>
+
+                    <div class="formula">
+                        ⛓️ POLÍTICAS = Guías flexibles (sugieren)<br>
+                        REGLAS = Mandatos rígidos (ordenan) ⛓️
+                    </div>
+
+                    <p><strong>¿Cuándo usar cada una?</strong></p>
+                    <ul>
+                        <li>📜 <strong>Usa POLÍTICAS cuando:</strong> La situación requiere juicio profesional, hay múltiples formas correctas de proceder, se busca empoderar a los empleados, el contexto varía frecuentemente.</li>
+
+                        <li>⚖️ <strong>Usa REGLAS cuando:</strong> Está en juego la seguridad, hay implicaciones legales, se requiere uniformidad absoluta, el riesgo de error es inaceptable, se necesita proteger a la organización.</li>
+                    </ul>
+
+                    <p>Las políticas susurran sabiduría, las reglas gritan órdenes. Ambas son necesarias para mantener el orden en la mansión maldita. El equilibrio entre flexibilidad y control determina la cultura organizacional.</p>
+                </div>
+            </div>
+
+            <!-- 13. El Espejo de la Conciencia -->
+            <div class="act-card" onclick="toggleAct(this)">
+                <div class="blood-drip" style="left: 25%; animation-delay: 0.9s;"></div>
+                <div class="act-header">
+                    <div class="act-icon">☠️</div>
+                    <div>
+                        <div class="section-number">EPÍLOGO</div>
+                        <div class="act-title">El Espejo de la Conciencia</div>
+                        <div class="act-subtitle">Responsabilidad Social Empresarial</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="act-content">
+                    <p>En la última sala de la mansión, un espejo maldito refleja las consecuencias de cada acción organizacional. El espejo devuelve el eco de los actos, buenos y malos...</p>
+
+                    <p><strong>¿Qué es la Responsabilidad Social Empresarial (RSE)?</strong></p>
+                    <p>Es el compromiso consciente y voluntario de las empresas para contribuir al desarrollo social, económico y ambiental sostenible. Va más allá de cumplir leyes: implica hacer lo correcto aunque no sea obligatorio.</p>
+
+                    <p><strong>Las tres caras del espejo:</strong></p>
+
+                    <ul>
+                        <li>
+                            🌱 <strong>MEDIO AMBIENTE</strong> → Si lo destruyes, la naturaleza regresa como fantasma vengador. Las empresas deben minimizar su huella ecológica.
+                            <br><strong>Acciones:</strong>
+                            <br>• Reducir emisiones de CO₂ y contaminantes
+                            <br>• Usar energías renovables (solar, eólica)
+                            <br>• Gestionar adecuadamente residuos y aguas
+                            <br>• Reciclar y reutilizar materiales
+                            <br>• Proteger biodiversidad y ecosistemas
+                            <br><em>Consecuencia de ignorarlo:</em> Cambio climático, desastres naturales, multas, boicots de consumidores conscientes.
+                        </li>
+
+                        <li>
+                            🤝 <strong>COMUNIDAD</strong> → Si la ignoras, aparece como sombra que exige justicia. Las empresas son parte de la sociedad y deben retribuir.
+                            <br><strong>Acciones:</strong>
+                            <br>• Crear empleo digno y bien remunerado
+                            <br>• Comprar a proveedores locales
+                            <br>• Invertir en educación y salud comunitaria
+                            <br>• Apoyar proyectos culturales y deportivos
+                            <br>• Respetar derechos humanos y diversidad
+                            <br>• Ser transparentes y éticos en negocios
+                            <br><em>Consecuencia de ignorarlo:</em> Rechazo social, daño reputacional, conflictos comunitarios, pérdida de licencia social para operar.
+                        </li>
+
+                        <li>
+                            👥 <strong>EMPLEADOS</strong> → Si los explotas, se transforman en espectros de descontento. El talento humano es el activo más valioso.
+                            <br><strong>Acciones:</strong>
+                            <br>• Salarios justos y prestaciones superiores a ley
+                            <br>• Ambientes laborales seguros y saludables
+                            <br>• Oportunidades de crecimiento y capacitación
+                            <br>• Balance vida-trabajo
+                            <br>• Respeto, inclusión y equidad de género
+                            <br>• Escuchar y valorar sus ideas
+                            <br><em>Consecuencia de ignorarlo:</em> Alta rotación, baja productividad, huelgas, demandas laborales, mala reputación como empleador.
+                        </li>
+                    </ul>
+
+                    <div class="formula">
+                        👻 RSE = Sobrevivir al reflejo del espejo 👻<br>
+                        No basta ganar oro, hay que evitar que el espejo se rompa y libere las maldiciones
+                    </div>
+
+                    <p><strong>¿Por qué importa la RSE?</strong></p>
+                    <ul>
+                        <li>💚 <strong>Ética:</strong> Es lo correcto. Las empresas tienen poder, y con el poder viene responsabilidad.</li>
+                        <li>💼 <strong>Negocio:</strong> Las empresas socialmente responsables son más rentables a largo plazo. Atraen mejores talentos, consumidores leales, inversionistas conscientes.</li>
+                        <li>🌍 <strong>Sostenibilidad:</strong> Si destruimos el planeta y la sociedad, no habrá futuro para ningún negocio.</li>
+                        <li>📈 <strong>Reputación:</strong> En la era digital, una mala práctica se viraliza en minutos. La reputación tarda años en construirse y segundos en destruirse.</li>
+                    </ul>
+
+                    <p><strong>El espejo no miente:</strong> Cada decisión empresarial tiene consecuencias. Puedes acumular montañas de oro explotando recursos y personas, pero el espejo eventualmente se rompe. Y cuando lo hace, libera fantasmas que persiguen a la organización hasta su destrucción.</p>
+
+                    <p>Las empresas más admiradas del siglo XXI no son solo las más ricas, sino las que equilibran ganancias con impacto positivo. Sobrevivir no basta. La pregunta final es: <strong>¿Qué legado dejará tu organización?</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FINAL -->
+        <div class="chapter-divider" style="margin-top: 80px; margin-bottom: 60px;">
+            <h2>🕯️ FIN DEL RECORRIDO 🕯️</h2>
+        </div>
+
+        <div class="intro-text" style="margin-bottom: 80px;">
+            Has sobrevivido al recorrido por la Mansión Maldita de la Administración. Ahora conoces los secretos oscuros de la planeación, organización. Estos conocimientos te protegerán de los peligros que acechan en el mundo de los negocios. Recuerda: en la administración, como en esta mansión, solo sobreviven quienes planean, se organizan y controlan. Los que improvisan... quedan atrapados para siempre en los pasillos del fracaso.
+            <br><br>
+            <strong>💀 Que los espíritus de la buena administración te acompañen 💀</strong>
+        </div>
+        <div class="intro-text" style="margin-bottom: 80px;">
+            Nombres:
+            <br><br>
+            <strong>💀 Magdaleno Salazar Andrea Fernanda 💀</strong>
+            <br><br>
+            <strong>💀 Catillo Zendejas Ximena Patricia 💀</strong>
+            <br><br>
+            <strong>💀 González Perez Silvia Tiare 💀</strong>
+            <br><br>
+            <strong>💀 Hernández Morales Luis Gerardo 💀</strong>
+            <br><br>
+            <strong>💀 Hernandez ruiz  laileni  💀</strong>
+            <br><br>
+            <strong>💀 Hernández Morales Luis Gerardo 💀</strong>
+            <br><br>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleAct(element) {
+            const content = element.querySelector('.act-content');
+            const icon = element.querySelector('.toggle-icon');
+
+            content.classList.toggle('show');
+            icon.classList.toggle('rotated');
+            element.classList.toggle('expanded');
+
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+        }
+
+        function showScreamer() {
+            const screamer = document.getElementById('screamer');
+            screamer.style.display = 'flex';
+
+            if (navigator.vibrate) {
+                navigator.vibrate([100, 50, 100, 50, 100]);
+            }
+
+            setTimeout(() => {
+                screamer.style.display = 'none';
+            }, 1500);
+        }
+
+        setInterval(() => {
+            const drips = document.querySelectorAll('.blood-drip');
+            const randomDrip = drips[Math.floor(Math.random() * drips.length)];
+            if (randomDrip) {
+                randomDrip.style.opacity = Math.random() > 0.5 ? '1' : '0.5';
+            }
+        }, 2000);
+
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.97) {
+                const ghost = document.createElement('div');
+                ghost.textContent = '👻';
+                ghost.style.position = 'fixed';
+                ghost.style.left = e.pageX + 'px';
+                ghost.style.top = e.pageY + 'px';
+                ghost.style.fontSize = '20px';
+                ghost.style.pointerEvents = 'none';
+                ghost.style.zIndex = '1000';
+                ghost.style.animation = 'fadeOut 2s forwards';
+                document.body.appendChild(ghost);
+
+                setTimeout(() => ghost.remove(), 2000);
+            }
+        });
+
+        const style = document.createElement('style');
+        style.textContent = `
+                @keyframes fadeOut {
+                    0% { opacity: 1; transform: translateY(0); }
+                    100% { opacity: 0; transform: translateY(-50px); }
+                }
+            `;
+        document.head.appendChild(style);
+
+        console.log('%c💀 BIENVENIDO A LA MANSIÓN MALDITA 💀', 'color: #8B0000; font-size: 24px; font-weight: bold; text-shadow: 0 0 10px #ff0000;');
+        console.log('%c🩸 Haz clic en cada acto para revelar sus secretos oscuros...', 'color: #b8860b; font-size: 16px;');
+    </script>
+</body>
+</html>
